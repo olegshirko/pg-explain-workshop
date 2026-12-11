@@ -1,0 +1,7 @@
+*.log
+.psql_history
+tmp/
+__pycache__/
+*.pyc
+.venv/
+.DS_Store
