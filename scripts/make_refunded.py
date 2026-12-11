@@ -37,10 +37,15 @@ def main() -> None:
     started = time.perf_counter()
     with psycopg.connect(args.dsn, autocommit=True) as conn:
         with conn.cursor() as cur:
+            # Автовакуум просыпается раз в минуту и может собрать статистику сам —
+            # тогда оценки станут правильными и задание потеряет смысл. Выключаем
+            # его для этой таблицы; повторная загрузка (load_data.py) вернёт как было.
+            cur.execute("ALTER TABLE orders SET (autovacuum_enabled = false)")
             cur.execute(INSERT, (args.count,))
             print(f"вставлено {args.count} заказов со статусом refunded "
                   f"за {time.perf_counter() - started:.1f}s")
             print("статистику НЕ обновляли — в этом и смысл задания")
+            print("autovacuum для orders выключен, чтобы он не сделал ANALYZE за нас")
 
 
 if __name__ == "__main__":

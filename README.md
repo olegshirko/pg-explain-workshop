@@ -34,7 +34,8 @@ uvicorn app.main:app --reload
 curl "http://127.0.0.1:8000/orders/1?explain=true"
 ```
 
-В ответе — `plan` (текст плана) и `ms` (сколько занял запрос).
+В ответе — `plan` (текст плана) и `ms` (полное время эндпоинта, включая дорогу до базы;
+время самого запроса — строка `Execution Time` в конце плана).
 
 ## Если ноутбук слабый
 
@@ -47,13 +48,16 @@ python scripts/check_data.py --scale 0.3
 
 ## Если PostgreSQL уже стоит локально
 
-Docker не обязателен. Создайте базу и укажите на неё `DATABASE_URL`:
+Docker не обязателен. Создайте базу и укажите на неё `DATABASE_URL` — подойдёт
+учётная запись вашей локальной установки (Homebrew, Postgres.app):
 
 ```bash
 createdb pg_explain
-export DATABASE_URL="postgresql://postgres:postgres@localhost:5432/pg_explain"
+export DATABASE_URL="postgresql://localhost:5432/pg_explain"
 python scripts/load_data.py
 ```
+
+Если для входа нужен пароль, добавьте его в адрес: `postgresql://user:pass@localhost:5432/pg_explain`.
 
 ## Задания
 
