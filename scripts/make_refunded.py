@@ -20,7 +20,7 @@ DEFAULT_DSN = os.environ.get(
 
 INSERT = """
 INSERT INTO orders (user_id, status, total_cents, created_at)
-SELECT 1 + (random() * 199999)::int,
+SELECT 1 + floor(random() * (SELECT max(id) FROM users))::bigint,
        'refunded',
        500 + (random() * 50000)::int,
        now() - (random() * 365)::int * interval '1 day'

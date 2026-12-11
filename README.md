@@ -40,6 +40,7 @@ curl "http://127.0.0.1:8000/orders/1?explain=true"
 
 ```bash
 python scripts/load_data.py --scale 0.3
+python scripts/check_data.py --scale 0.3
 ```
 
 Данных меньше, планы те же по смыслу. В заданиях важны узлы плана, а не точные числа.
