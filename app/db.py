@@ -46,3 +46,12 @@ def fetch(sql: str, params=()):
     with cursor(row_factory=dict_row) as cur:
         cur.execute(sql, params)
         return cur.fetchall()
+
+
+def close() -> None:
+    """Закрыть пул при остановке сервиса: иначе Python ругается на живой поток
+    при завершении интерпретатора, и это выглядит как ошибка."""
+    global _pool
+    if _pool is not None:
+        _pool.close()
+        _pool = None

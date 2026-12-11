@@ -3,12 +3,21 @@
 Каждый эндпоинт принимает `?explain=true` и вместо данных возвращает план запроса.
 Обычный ответ — данные плюс количество строк.
 """
+from contextlib import asynccontextmanager
+
 from fastapi import FastAPI
 
 from . import db, explain
 from . import queries
 
-app = FastAPI(title="pg-explain-workshop", version="1.0.0")
+
+@asynccontextmanager
+async def lifespan(app: FastAPI):
+    yield
+    db.close()
+
+
+app = FastAPI(title="pg-explain-workshop", version="1.0.0", lifespan=lifespan)
 
 
 def respond(sql: str, params, want_explain: bool):
